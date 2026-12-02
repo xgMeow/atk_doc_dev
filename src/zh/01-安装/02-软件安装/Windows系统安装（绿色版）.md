@@ -6,12 +6,12 @@ description: Windows 平台 ATK 绿色免安装版的解压、启动、注册及
 
 ## 安装
 
-ATK Windows 平台提供 **绿色免安装版**，解压后即可直接运行。
+ATK Windows 平台提供 **绿色免安装版**，解压后即可直接运行。下载页中的「Windows 版（绿色免安装版）」即此安装包。
 
 ### 前置条件
 
-- 操作系统：Windows 7 SP1 / Windows 8 / Windows 10 / Windows 11
-- CPU 架构：x86_64（AMD64）
+- 操作系统：Windows 7 SP1 / Windows 8 / Windows 10 / Windows 11，或 Windows Server 2008 R2 / 2012
+- CPU 架构：x64（AMD64）
 
 ::: warning 重要提醒
 请通过 系统设置 → 系统 → 关于 → 系统类型 确认 CPU 架构为 64 位操作系统，再下载对应安装包。
@@ -22,49 +22,6 @@ ATK Windows 平台提供 **绿色免安装版**，解压后即可直接运行。
 1. 下载 ATK 绿色版压缩包，解压至本地任意文件夹；
 
 2. 建议解压至非系统盘独立文件夹，例如 `D:\ATK`（目录名可自定义），避免路径中包含中文、空格及特殊符号；
-
-3. 解压后目录结构如下：
-
-    ```text :no-line-numbers
-    <解压目录>/               # 主程序目录
-    ├── ATK.exe               # 主程序
-    ├── AstroData/            # 天体数据目录
-    ├── config/               # 配置文件目录
-    ├── Help/                 # 帮助文档目录
-    ├── IntegratingWithATK/   # 外部集成接口目录
-    │   ├── component/        # 组件（COMPONENT）模式二次开发接口
-    │   └── connect/          # CONNECT 模式二次开发接口
-    ├── licenses/             # 开源许可证目录
-    ├── platforms/            # 平台插件目录
-    ├── translations/         # 界面翻译文件目录
-    └── ...                   # 其他运行依赖文件
-    ```
-
-#### 重要目录说明
-
-| 目录 | 说明 |
-|------|------|
-| `ATK.exe` | 主程序可执行文件，双击启动软件 |
-| `config/` | 存放软件配置文件，包含界面布局、用户设置等 |
-| `Help/` | 帮助文档目录，内置软件使用说明与示例（详见下方） |
-| `IntegratingWithATK/` | 外部系统集成相关文件，供二次开发或接口调用使用 |
-| `translations/` | 多语言翻译文件，支持中英文界面切换 |
-| `licenses/` | 第三方开源组件的许可证文件 |
-
-#### Help 目录说明
-
-`Help` 目录存放软件内置帮助文档及相关资源，结构如下：
-
-```text :no-line-numbers
-Help/
-├── Examples/        # 示例文件目录，包含软件功能演示案例
-├── html/            # HTML 格式离线版帮助文档
-└── VC运行库/        # Visual C++ 运行库依赖
-```
-
-::: note Help 目录说明
-其中 `Examples/` 目录内置了多个典型场景的示例文件，用户可直接打开参考学习；`html/` 目录包含软件帮助手册的网页版本。
-:::
 
 ### 启动软件
 

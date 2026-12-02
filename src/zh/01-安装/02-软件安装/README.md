@@ -1,6 +1,6 @@
 ---
 index: false
-description: Windows 绿色版与麒麟系统 deb 包/压缩包三种安装方式的详细步骤指南。
+description: Windows 绿色免安装版与银河麒麟 deb 包（X86_64 / arm64）的安装指南，另附麒麟系统免安装使用说明。
 ---
 
 # 软件安装
