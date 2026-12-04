@@ -152,7 +152,7 @@ As shown below, insert a sequence segment in maneuver planning, and then insert 
 
 ![Task sequence](../../../zh/5.专业使用指南/18-脚本工具/media/5.18脚本工具/image-3.png)
 
-Follow the [usage](#writing-and-executing-scripts) to enter the script editor and write ATK scripts.
+Follow the [usage](1-脚本工具.md#writing-and-executing-scripts) to enter the script editor and write ATK scripts.
 
 ```atks
 InitialSegment.InitialState.Cartesian.Z = 100
