@@ -104,6 +104,31 @@ const offlinifySearchPro = fileName => {
   }
 }
 
+// 发布说明配置（public/release-notes.<lang>.js）是给人手改的，必须保持源码原样。
+// 它随 public 目录复制进产物，但 CopyWebpackPlugin 产出的 .js 资产同样会被 webpack 的压缩器
+// 过一遍，直接复制的结果是一整行、注释全丢，改起来比原来更难。这里用源码再覆盖一次。
+const restoreReleaseNotes = () => {
+  const publicPath = path.resolve(__dirname, 'public')
+
+  // public 被改名或移走时直接跳过并说明原因，不要在离线化阶段抛 ENOENT 让人去猜
+  if (!fs.existsSync(publicPath)) {
+    console.warn(`未找到 ${publicPath}，跳过发布说明配置还原`)
+    return
+  }
+
+  const names = fs.readdirSync(publicPath).filter(name => /^release-notes\..+\.js$/.test(name))
+
+  names.forEach(name => {
+    fs.copyFileSync(path.resolve(publicPath, name), path.resolve(distPath, name))
+  })
+
+  if (names.length > 0) {
+    console.log(`发布说明配置已按源码还原：${names.join('、')}`)
+  }
+}
+
+restoreReleaseNotes()
+
 const styles = fs.readdirSync(stylesPath)
 styles.forEach(style => offlinifyStyle(style))
 
