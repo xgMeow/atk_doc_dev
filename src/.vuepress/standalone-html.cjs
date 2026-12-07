@@ -144,12 +144,16 @@ function offlineHtmlFile(fileName, distPath) {
   // JS
   $("script").each((index, element) => {
       const attributeValue = $(element).attr("src");
-      if(!attributeValue){
+      // 已经相对化的脚本跳过：否则重复执行本脚本会再补一层 ../，路径越出产物目录，
+      // 页面所有脚本都取不到（产物看起来正常，打开却是未挂载的 SSR 页面）。
+      // isRootAbsolutePath 已经挡掉没有 src 的 <script>，不需要单独判空。
+      if (!isRootAbsolutePath(attributeValue)) {
           return;
       }
       const realAttributeValue = path.join(distPath, attributeValue);
       const relativeValue = url_relative(path.dirname(fileName), realAttributeValue)
       $(element).attr("src", relativeValue);
+      rewritten++;
       //console.log(fileName, attributeValue, "->", relativeValue)
 
   });
